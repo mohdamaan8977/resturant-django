@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice House — Menu & Bill</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f2ed;
+            color: #222;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f0ebe3;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #9e2a2b;
+        }
+        .header p {
+            margin: 6px 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            color: #555;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .price, .num {
+            text-align: right;
+        }
+        input[type="number"] {
+            width: 68px;
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            text-align: center;
+        }
+        .coupon-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+        .coupon-row label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+        .coupon-row input[type="text"] {
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            text-transform: uppercase;
+            width: 170px;
+        }
+        .coupon-hint {
+            font-size: 12px;
+            color: #777;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #9e2a2b;
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover { background: #7f2021; }
+        .btn-print {
+            background: #2f3e46;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .btn-print:hover { background: #1f2a30; }
+        .reset-link {
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 10px 14px;
+        }
+        .admin-link {
+            margin-left: auto;
+            color: #9e2a2b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .error {
+            background: #fdecea;
+            color: #a12622;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+        .receipt-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dashed #bbb;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        .receipt-top h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #9e2a2b;
+        }
+        .receipt-meta {
+            text-align: right;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .history h2 {
+            margin: 0 0 12px;
+            font-size: 19px;
+            color: #222;
+            border-bottom: 1px dashed #bbb;
+            padding-bottom: 10px;
+        }
+        .summary-row td {
+            border-bottom: none;
+            padding: 6px 8px;
+            color: #444;
+        }
+        .discount-row td {
+            color: #1b6e3c;
+            font-weight: 600;
+        }
+        .grand-total td {
+            border-top: 2px dashed #999;
+            padding-top: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #9e2a2b;
+        }
+        .badge {
+            display: inline-block;
+            background: #e6f4ec;
+            color: #1b6e3c;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #666;
+            padding: 18px 8px;
+        }
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .container {
+                max-width: 100%;
+            }
+            .card.receipt {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card no-print">
+            <div class="header">
+                <h1>Spice House Restaurant</h1>
+                <p>Select your dishes and calculate the bill with 5% GST</p>
+            </div>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dish</th>
+                            <th class="price">Price</th>
+                            <th class="num">Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in menu_items %}
+                        <tr>
+                            <td><strong>{{ item.name }}</strong></td>
+                            <td class="price">₹{{ item.price }}</td>
+                            <td class="num">
+                                <input type="number" name="qty_{{ item.id }}" value="0" min="0" max="50">
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="empty-msg">
+                                No dishes yet. Add menu items from the <a href="/admin/">Admin Panel</a>.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="coupon-row">
+                    <label for="coupon">Coupon Code:</label>
+                    <input type="text" id="coupon" name="coupon" placeholder="Optional">
+                    <span class="coupon-hint">Try <strong>SAVE10</strong> for 10% off</span>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn">Calculate Bill</button>
+                    <a href="/" class="reset-link">Reset</a>
+                    <a href="/admin/" class="admin-link">Manage Menu</a>
+                </div>
+            </form>
+        </div>
+
+        {% if show_bill %}
+        <div class="card receipt">
+            <div class="receipt-top">
+                <div>
+                    <h2>Spice House Restaurant</h2>
+                    <div style="font-size:13px; color:#555; margin-top:4px;">Order Receipt #{{ saved_order.id }}</div>
+                </div>
+                <div class="receipt-meta">
+                    {{ saved_order.created_at|date:"d M Y" }}<br>
+                    {{ saved_order.created_at|time:"h:i A" }}
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th class="num">Qty</th>
+                        <th class="price">Rate</th>
+                        <th class="price">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in bill_items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td class="num">{{ item.qty }}</td>
+                        <td class="price">₹{{ item.price }}</td>
+                        <td class="price">₹{{ item.line_total|floatformat:2 }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="summary-row">
+                        <td colspan="3" class="price">Subtotal</td>
+                        <td class="price">₹{{ subtotal|floatformat:2 }}</td>
+                    </tr>
+                    {% if discount > 0 %}
+                    <tr class="summary-row discount-row">
+                        <td colspan="3" class="price">Discount ({{ coupon_code }} — 10%)</td>
+                        <td class="price">-₹{{ discount|floatformat:2 }}</td>
+                    </tr>
+                    {% endif %}
+                    <tr class="summary-row">
+                        <td colspan="3" class="price">GST (5%)</td>
+                        <td class="price">₹{{ gst|floatformat:2 }}</td>
+                    </tr>
+                    <tr class="summary-row grand-total">
+                        <td colspan="3" class="price">Grand Total</td>
+                        <td class="price">₹{{ total|floatformat:2 }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button type="button" class="btn-print no-print" onclick="window.print()">Print Receipt</button>
+        </div>
+        {% endif %}
+
+        {% if recent_orders %}
+        <div class="card history no-print">
+            <h2>Recent Orders</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Items</th>
+                        <th class="price">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td><strong>#{{ order.id }}</strong></td>
+                        <td>
+                            {% for oi in order.items.all %}
+                                {{ oi.item_name }} (x{{ oi.qty }}){% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                            {% if order.coupon_code %}
+                                <span class="badge">{{ order.coupon_code }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="price">₹{{ order.total|floatformat:2 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
