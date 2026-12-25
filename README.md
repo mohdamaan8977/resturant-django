@@ -1,21 +1,31 @@
 # Restaurant Menu & Billing System
 
-A Django and SQLite web app for managing a restaurant menu, calculating itemized bills with coupon discounts and GST, saving order history, and printing receipts.
+A Django and SQLite web app for managing a restaurant menu, calculating itemized bills with coupon discounts and GST, saving order history, and printing receipts — deployed live on PythonAnywhere.
+
+**Live Demo:** https://mohammed8977.pythonanywhere.com/
+
+*(You can test the billing flow directly on the live site. Use coupon code `SAVE10` for 10% off before GST.)*
 
 ## Features
-- Dynamic menu loaded from SQLite database and managed via Django Admin (`MenuItem`)
+- Dynamic menu loaded from SQLite and managed via Django Admin (`MenuItem`)
 - Server-side billing using Python `Decimal` precision
-- Optional coupon validation (`SAVE10` for 10% off) before applying 5% GST
+- Optional coupon validation (`SAVE10` for 10% off) applied before 5% GST
 - Saved order history with unique Order IDs and timestamps (`Order`, `OrderItem`)
-- Recent Orders loaded with `prefetch_related`
+- Recent Orders loaded efficiently with `prefetch_related`
 - Input validation for empty orders and invalid coupon codes
 - Print-ready receipt layout using CSS `@media print`
 
 ## Tech Stack
-- Python
-- Django
-- SQLite
-- HTML, CSS
+- **Backend:** Python, Django
+- **Database:** SQLite
+- **Frontend:** HTML, CSS
+- **Deployment & Hosting:** PythonAnywhere (WSGI, static files mapping, HTTPS)
+
+## Deployment Summary
+- Hosted on PythonAnywhere using manual WSGI configuration and a dedicated virtual environment
+- Configured production settings (`DEBUG = False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `STATIC_ROOT`)
+- Served Django Admin static assets via `collectstatic` and PythonAnywhere static file mapping (`/static/`)
+- Enabled HTTPS enforcement (`Force HTTPS`)
 
 ## How to Run Locally
 1. Create a virtual environment: `py -m venv venv`
